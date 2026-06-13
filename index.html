@@ -1,26 +1,52 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FYD ❤️</title>
+<title>FYD</title>
 
 <style>
 body{
     margin:0;
     height:100vh;
+    overflow:hidden;
+    background: linear-gradient(-45deg, #000, #111, #000, #1a1a1a);
+    background-size:400% 400%;
+    animation: bg 8s infinite alternate;
     display:flex;
     justify-content:center;
     align-items:center;
     flex-direction:column;
-    background:black;
-    color:white;
     font-family:Arial;
+    color:white;
 }
 
+/* خلفية متحركة */
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    100%{background-position:100% 50%;}
+}
+
+/* اسم يطلع لفوق */
+.name{
+    font-size:70px;
+    font-weight:bold;
+    color:#00f7ff;
+    text-shadow:0 0 10px #00f7ff,0 0 30px #00f7ff;
+    animation: floatUp 3s ease-in-out infinite;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(20px);}
+    50%{transform:translateY(-20px);}
+    100%{transform:translateY(20px);}
+}
+
+/* قلب */
 .heart{
-    font-size:100px;
+    font-size:120px;
     animation:beat 1s infinite;
+    filter: drop-shadow(0 0 10px red);
 }
 
 @keyframes beat{
@@ -28,9 +54,17 @@ body{
     50%{transform:scale(1.3);}
 }
 
-.name{
-    font-size:50px;
-    margin-top:20px;
+/* قلوب تطير */
+.floating{
+    position:absolute;
+    color:pink;
+    font-size:20px;
+    animation:fly 5s linear infinite;
+}
+
+@keyframes fly{
+    from{transform:translateY(100vh); opacity:1;}
+    to{transform:translateY(-10vh); opacity:0;}
 }
 </style>
 </head>
@@ -39,6 +73,20 @@ body{
 
 <div class="heart">❤️</div>
 <div class="name">FYD</div>
+
+<script>
+// قلوب تطير
+setInterval(()=>{
+    let c=document.createElement("div");
+    c.className="floating";
+    c.innerHTML="❤️";
+    c.style.left=Math.random()*100+"vw";
+    c.style.fontSize=(Math.random()*20+10)+"px";
+    document.body.appendChild(c);
+
+    setTimeout(()=>{c.remove()},5000);
+},200);
+</script>
 
 </body>
 </html>
